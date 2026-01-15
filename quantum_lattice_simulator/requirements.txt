@@ -16,7 +16,6 @@ h5py>=3.0.0             # HDF5 file format support
 tables>=3.6.0           # Hierarchical datasets
 
 # GUI and interface
-tkinter                 # Built-in GUI framework (usually included with Python)
 
 # Development and testing
 pytest>=6.0.0           # Testing framework

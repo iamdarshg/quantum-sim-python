@@ -9,9 +9,9 @@ __version__ = "2.0.0"
 __author__ = "Advanced Physics Simulation Team"
 
 # Main imports for easy access
-from .core.gui.simulator import *
-from .core.gui.parameters import *
-from .core.physics.nuclear import *
+from .gui.core.simulator import *
+from .gui.core.parameters import *
+from .gui.core.physics.nuclear import *
 from .gui.interface import *
 # AdvancedSimulatorGUI = SimulatorGUI
 # Convenient shortcuts
