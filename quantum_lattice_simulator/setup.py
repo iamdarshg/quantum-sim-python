@@ -2,8 +2,21 @@
 Setup script for Quantum Lattice Nuclear Collision Simulator v2.0
 """
 
-from setuptools import setup, find_packages
+from setuptools import setup, find_packages, Extension
+from setuptools.command.build_ext import build_ext
 import os
+
+# C extension
+ext_modules = [
+    Extension(
+        "quantum_lattice.gui.core.c_extensions.enhanced_lattice_c_extensions",
+        sources=["quantum_lattice/gui/core/c_extensions/enhanced_lattice_c_extensions.c"],
+        include_dirs=["/usr/include/gsl"],
+        libraries=["gsl", "gslcblas", "m"],
+        extra_compile_args=["-O3", "-march=native", "-fopenmp"],
+        extra_link_args=["-fopenmp"],
+    ),
+]
 
 # Read README for long description
 def read_readme():
@@ -33,6 +46,9 @@ setup(
     
     packages=find_packages(),
     
+    ext_modules=ext_modules,
+    cmdclass={"build_ext": build_ext},
+
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Science/Research",
@@ -63,6 +79,9 @@ setup(
     },
     
     include_package_data=True,
+    package_data={
+        'quantum_lattice.gui.core': ['enhanced_lattice_c_extensions.so'],
+    },
     
     keywords="physics simulation nuclear collision quantum lattice QCD QED",
     project_urls={

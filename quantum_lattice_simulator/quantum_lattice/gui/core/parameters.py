@@ -16,7 +16,8 @@ class SimulationParameters:
     nucleus_A: str = "Au197"
     nucleus_B: str = "Au197"
     
-    # Lattice parameters  
+    # Lattice parameters
+    box_size_fm: float = 20.0
     lattice_sizes: List[Tuple[int, int, int]] = field(
         default_factory=lambda: [(24, 24, 24), (32, 32, 32)]
     )
@@ -24,12 +25,22 @@ class SimulationParameters:
         default_factory=lambda: [0.15, 0.10]
     )
     time_step_fm: float = 0.01
+    time_step_fm_c: float = 0.005
+    max_time_fm_c: float = 50.0
     
     # Physics parameters
     qcd_coupling: float = 0.118
     qed_coupling: float = 1/137.036
     weak_coupling: float = 0.65379
     higgs_vev_gev: float = 246.22
+    chiral_order: str = "N4LO"
+    include_three_nucleon_forces: bool = True
+    rg_evolution_every_step: bool = True
+    luscher_corrections: bool = True
+    relativistic_formalism: bool = True
+    gauge_fixing_tolerance: float = 1e-14
+    energy_conservation_tolerance: float = 1e-6
+    momentum_conservation_tolerance: float = 1e-6
     
     # Numerical parameters
     max_iterations: int = 1000
@@ -40,6 +51,7 @@ class SimulationParameters:
     use_multithreading: bool = True
     num_threads: int = 0  # 0 = auto-detect
     use_gpu: bool = False
+    use_mpi: bool = False
     
     # Analysis parameters
     calculate_flow: bool = True

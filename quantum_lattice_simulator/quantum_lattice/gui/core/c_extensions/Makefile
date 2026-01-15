@@ -41,12 +41,12 @@ test:
 # Performance benchmark
 benchmark:
 	python3 -c "
-import time
-import numpy as np
-import enhanced_lattice_c_extensions as c_ext
-print('🚀 Running performance benchmark...')
-# Add benchmark code here
-print('✅ Benchmark completed')
-"
+	import time
+	import numpy as np
+	import enhanced_lattice_c_extensions as c_ext
+	print('🚀 Running performance benchmark...')
+	# Add benchmark code here
+	print('✅ Benchmark completed')
+	"
 
 .PHONY: all clean install-deps test benchmark
